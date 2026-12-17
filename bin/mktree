@@ -1,0 +1,91 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+dry_run=false
+quiet=false
+input="/dev/stdin"
+
+usage() {
+    cat << 'EOF'
+Usage: mktree [OPTIONS] [FILE]
+
+Generate directories and files from an ASCII tree structure.
+Reads from standard input if no FILE is provided.
+
+Options:
+  -d, --dry-run    Preview paths without creating files or directories
+  -q, --quiet      Suppress output messages
+  -h, --help       Show this help message and exit
+EOF
+}
+
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        -d|--dry-run)
+            dry_run=true
+            shift
+            ;;
+        -q|--quiet)
+            quiet=true
+            shift
+            ;;
+        -h|--help)
+            usage
+            exit 0
+            ;;
+        -*)
+            echo "Error: Unknown option '$1'" >&2
+            echo "Run 'mktree --help' for usage." >&2
+            exit 1
+            ;;
+        *)
+            input="$1"
+            shift
+            ;;
+    esac
+done
+
+if [[ "$input" != "/dev/stdin" && ! -f "$input" ]]; then
+    echo "Error: File not found: $input" >&2
+    exit 1
+fi
+
+declare -a path_stack=()
+
+while IFS= read -r line || [[ -n "$line" ]]; do
+    line="${line%%#*}"
+    line="$(printf '%s' "$line" | sed -E 's/[[:space:]]+$//')"
+
+    [[ -z "$line" ]] && continue
+
+    name="$(printf '%s' "$line" | sed -E 's/^[│├└─[:space:]]+//')"
+    [[ -z "$name" ]] && continue
+
+    prefix="${line%"$name"}"
+    depth=$(( ${#prefix} / 4 ))
+
+    path_stack[$depth]="${name%/}"
+
+    full_path=""
+    for ((i = 0; i <= depth; i++)); do
+        [[ -n "${path_stack[$i]:-}" ]] && full_path+="${path_stack[$i]}/"
+    done
+    full_path="${full_path%/}"
+
+    if [[ "$name" == */ ]]; then
+        if [[ "$dry_run" == true ]]; then
+            [[ "$quiet" == false ]] && echo "[dry-run] dir:  $full_path"
+        else
+            mkdir -p "$full_path"
+            [[ "$quiet" == false ]] && echo "Created dir:  $full_path"
+        fi
+    else
+        if [[ "$dry_run" == true ]]; then
+            [[ "$quiet" == false ]] && echo "[dry-run] file: $full_path"
+        else
+            mkdir -p "$(dirname "$full_path")"
+            touch "$full_path"
+            [[ "$quiet" == false ]] && echo "Created file: $full_path"
+        fi
+    fi
+done < "$input"

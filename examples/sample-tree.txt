@@ -1,0 +1,17 @@
+my-arduino-ide/
+├── bin/                     # Optional: bundled arduino-cli binary per OS
+├── src/
+│   ├── main/
+│   │   ├── index.ts         # App lifecycle & BrowserWindow setup
+│   │   ├── arduinoCli.ts    # Wrapper around arduino-cli commands
+│   │   ├── serialManager.ts # SerialPort lifecycle & line parser
+│   │   └── ipcHandlers.ts   # Registers all ipcMain.handle / on channels
+│   ├── preload/
+│   │   └── index.ts         # Exposes typed window.ide API
+│   └── renderer/
+│       ├── components/
+│       │   ├── Editor.tsx   # Monaco or CodeMirror 6 wrapper
+│       │   ├── Toolbar.tsx  # Board/Port selectors, Compile & Upload
+│       │   └── Console.tsx  # Tabbed Build Output + Serial Monitor
+│       └── App.tsx
+└── package.json
