@@ -7,13 +7,13 @@ A lightweight Bash CLI that turns ASCII directory trees into real folders and fi
 ### Quick Install (User-only, no `sudo`)
 
 ```bash
-curl -fsSL [https://raw.githubusercontent.com/](https://raw.githubusercontent.com/)<your-username>/mktree/main/install.sh | bash
+curl -fsSL [https://raw.githubusercontent.com/Mahan-Pourkami/mktree/main/install.sh](https://raw.githubusercontent.com/Mahan-Pourkami/mktree/main/install.sh) | bash
 ```
 
 ### Manual Install
 
 ```bash
-git clone [https://github.com/](https://github.com/)<your-username>/mktree.git
+git clone [https://github.com/Mahan-Pourkami/mktree.git](https://github.com/Mahan-Pourkami/mktree.git)
 cd mktree
 chmod +x bin/mktree
 cp bin/mktree ~/.local/bin/mktree

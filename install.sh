@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPO_URL="https://raw.githubusercontent.com/Mahan-pourkami/mktree/main/bin/mktree"
+REPO_URL="https://raw.githubusercontent.com/Mahan-Pourkami/mktree/main/bin/mktree"
 INSTALL_DIR="${HOME}/.local/bin"
 TARGET="${INSTALL_DIR}/mktree"
 
